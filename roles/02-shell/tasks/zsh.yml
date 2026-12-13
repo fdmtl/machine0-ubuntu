@@ -19,7 +19,7 @@
   changed_when: false
   failed_when: false
 
-# Checksums from https://github.com/starship/starship/releases/tag/v1.24.2
+# Checksums from https://github.com/starship/starship/releases/tag/v1.28.0
 - name: Install starship if not present
   when: starship_check.rc != 0
   block:
@@ -28,15 +28,15 @@
         starship_arch_map:
           x86_64:
             asset: "starship-x86_64-unknown-linux-gnu.tar.gz"
-            checksum: "sha256:3f12f61883ff324c1dbe7b885fa125d5490960e5cad6a12eeaa34695ec1b5744"
+            checksum: "sha256:354eb37cf2e7ccbaead900d07e7b2f20e3e981ad0b2e6ea1390572fc5cb1d136"
           aarch64:
             asset: "starship-aarch64-unknown-linux-musl.tar.gz"
-            checksum: "sha256:56b9ff412bbf374d29b99e5ac09a849124cb37a0a13121e8470df32de53c1ea6"
+            checksum: "sha256:d29296faadd11db877086492dca0a3e8bb042ddaf9c3501323102a35ea20a499"
 
     - name: Download starship binary
       become: true
       ansible.builtin.get_url:
-        url: "https://github.com/starship/starship/releases/download/v1.24.2/{{ starship_arch_map[ansible_facts['architecture']].asset }}"
+        url: "https://github.com/starship/starship/releases/download/v1.28.0/{{ starship_arch_map[ansible_facts['architecture']].asset }}"
         dest: /tmp/starship.tar.gz
         checksum: "{{ starship_arch_map[ansible_facts['architecture']].checksum }}"
         mode: "0644"

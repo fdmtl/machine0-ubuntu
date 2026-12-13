@@ -12,13 +12,13 @@
         nix_installer_arch: "{{ ansible_facts['architecture'] }}-linux"
         nix_installer_checksum: >-
           sha256:{{ (ansible_facts['architecture'] == 'x86_64')
-            | ternary('8f94f26d7c89fd8d654dd96703f2c3ad54f3e9b60a577a34caa7a3ce1aa81168',
-                      '5a23d463b095012e32513f89f3a495c1c859b2b3f83ba0d2f90f0b582ba7dddd') }}
+            | ternary('3feff37da1ddc2b08c814706b7e595aca661639a42b96643c7011a08fb3c376c',
+                      '9aefa60fec47b94293e6553331074466afd75080df6d8ec7d897737e7c62376a') }}
 
     - name: Download Determinate Systems nix-installer
       become: true
       ansible.builtin.get_url:
-        url: "https://github.com/DeterminateSystems/nix-installer/releases/download/v3.17.1/nix-installer-{{ nix_installer_arch }}"
+        url: "https://github.com/DeterminateSystems/nix-installer/releases/download/v3.25.0/nix-installer-{{ nix_installer_arch }}"
         dest: /tmp/nix-installer
         checksum: "{{ nix_installer_checksum }}"
         mode: "0755"
